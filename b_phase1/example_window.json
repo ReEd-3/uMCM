@@ -1,0 +1,49 @@
+{
+  "origin": "2026-09-25T01:00:00",
+  "horizon": 18000,
+  "rail_length": 150,
+  "speed": 1,
+  "cranes": [
+    {"id": "2#", "x": 9, "capacity": 150},
+    {"id": "4#", "x": 32, "capacity": 450},
+    {"id": "3#", "x": 75, "capacity": 450},
+    {"id": "5#", "x": 110, "capacity": 450},
+    {"id": "1#", "x": 140, "capacity": 150}
+  ],
+  "gaps": [4, 4, 4, 4],
+  "sites": {
+    "C": 69,
+    "B": 79,
+    "LF3": 25,
+    "CC3_IN": 115,
+    "CC3_OUT": 116,
+    "SLAG": 102,
+    "CART1": 92,
+    "C_RETURN": 67,
+    "B_RETURN": 77,
+    "CARRY_LOC": 110,
+    "CARRY_BUFFER": 104
+  },
+  "heats": ["26CD4985", "26BD6185"],
+  "refining": {"26CD4985": {"LF": "LF3"}, "26BD6185": {"LF": "LF3"}},
+  "weights": {"26CD4985": {"heavy": 400, "empty": 140}, "26BD6185": {"heavy": 400, "empty": 140}},
+  "handoffs": {"CC3": {"in": "CC3_IN", "out": "CC3_OUT"}},
+  "bof_return": {"C": "C_RETURN", "B": "B_RETURN"},
+  "prep_seconds": {"LF": 30, "CC": 30},
+  "tap_transfer_seconds": 60,
+  "strict_cast": true,
+  "return": [
+    {"kind": "lift", "to": "SLAG", "hold_at_destination": true},
+    {"kind": "service", "to": "SLAG", "duration": 60, "resource": "seat:SLAG", "hold_at_destination": true},
+    {"kind": "lift", "to": "CART1", "hold_at_destination": true},
+    {"kind": "service", "to": "HOT", "duration": 160, "resource": "seat:CART1", "hold_at_destination": true},
+    {"kind": "service", "to": "HOT", "duration": 1400, "resource": "seat:HOT", "hold_at_destination": true},
+    {"kind": "service", "to": "CART1", "duration": 160, "resource": "seat:CART1", "hold_at_destination": true},
+    {"kind": "lift", "to": "@bof_return"}
+  ],
+  "carry_in": [
+    {"id": "configured:carry-in", "ladle": "boundary-demo", "crane": "5#",
+     "origin": "CARRY_LOC", "destination": "CARRY_BUFFER", "weight": 140, "deadline": 30}
+  ],
+  "notes": "Only the selected heats and process times are historical. The plant geometry, capacities of the assumed seats, speed, separation, assignments of refining sites, weights, return chain durations and boundary stocks are scenario assumptions. The carry-in is constructed. The window is a selected cohort, omitting other concurrent heats."
+}
